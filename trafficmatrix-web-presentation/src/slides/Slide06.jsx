@@ -19,7 +19,7 @@ export default function Slide06({ soundOn }) {
 
       <div className="slide-body">
         <div className="two-col" style={{ alignItems: 'stretch' }}>
-          <div className="col-stack" style={{ justifyContent: 'center' }}>
+          <div className="col-stack" style={{ justifyContent: 'space-between', gap: 8 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {MATH_CONCEPTS.map((c) => {
                 const active = c.id === activeId;
@@ -57,15 +57,15 @@ export default function Slide06({ soundOn }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 className="glass-card"
-                style={{ padding: 'clamp(11px, 1.4vh, 16px) 16px', borderColor: `${activeConcept.color}66` }}
+                style={{ padding: '10px 14px', borderColor: `${activeConcept.color}66` }}
               >
-                <div className="mono" style={{ fontSize: 10, fontWeight: 700, color: activeConcept.color }}>
+                <div className="mono" style={{ fontSize: 9.5, fontWeight: 700, color: activeConcept.color }}>
                   {activeConcept.name.toUpperCase()}
                 </div>
-                <div className="mono" style={{ marginTop: 4, fontSize: 'clamp(15px, 1.35vw, 19px)', fontWeight: 700, color: '#f8fafc' }}>
+                <div className="mono" style={{ marginTop: 3, fontSize: 16.5, fontWeight: 700, color: '#f8fafc' }}>
                   {activeConcept.formula}
                 </div>
-                <p style={{ margin: '5px 0 0', fontSize: 'clamp(11.5px, 0.9vw, 13px)', color: '#cbd5e1', lineHeight: 1.42 }}>
+                <p style={{ margin: '3px 0 0', fontSize: 11.5, color: '#cbd5e1', lineHeight: 1.35 }}>
                   {activeConcept.desc}
                 </p>
               </motion.div>
@@ -74,7 +74,7 @@ export default function Slide06({ soundOn }) {
             <MatrixVisualizer soundOn={soundOn} />
           </div>
 
-          <div className="col-stack" style={{ justifyContent: 'center' }}>
+          <div className="col-stack" style={{ justifyContent: 'space-between', gap: 8 }}>
             <div className="browser-frame" style={{ flex: '1 1 auto', minHeight: 0 }}>
               <div className="browser-topbar">
                 <span className="browser-dot" style={{ background: '#ef4444' }} />

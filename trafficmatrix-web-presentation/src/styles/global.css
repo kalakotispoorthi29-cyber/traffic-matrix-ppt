@@ -1,8 +1,8 @@
 :root {
   --bg-deep: #050914;
   --bg-navy: #081020;
-  --bg-card: rgba(13, 22, 41, 0.76);
-  --bg-card-strong: rgba(15, 25, 48, 0.9);
+  --bg-card: rgba(13, 22, 41, 0.78);
+  --bg-card-strong: rgba(15, 25, 48, 0.92);
   --border-subtle: rgba(148, 163, 184, 0.16);
   --border-cyan: rgba(34, 211, 238, 0.38);
   --cyan: #22d3ee;
@@ -20,14 +20,11 @@
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Consistent presentation safe zones & spacing system */
-  --deck-pad-x: clamp(20px, 3.6vw, 56px);
-  --deck-top-safe: clamp(46px, 6.2vh, 56px);
-  --deck-bottom-safe: clamp(58px, 8.2vh, 72px);
+  /* Consistent design tokens inside 1280x720 logical 16:9 canvas */
   --card-radius: 16px;
-  --card-pad: clamp(12px, 1.5vh, 18px);
-  --gap-sm: clamp(8px, 1.1vh, 12px);
-  --gap-md: clamp(12px, 1.6vh, 20px);
+  --card-pad: 14px;
+  --gap-sm: 10px;
+  --gap-md: 16px;
 }
 
 *,
@@ -73,14 +70,13 @@ button {
   padding: 0;
 }
 
-/* Ambient deck shell */
+/* Full-screen shell */
 .deck-shell {
-  position: relative;
+  position: fixed;
+  inset: 0;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
   background:
     radial-gradient(ellipse 60% 50% at 15% 15%, rgba(6, 182, 212, 0.12), transparent 70%),
     radial-gradient(ellipse 55% 50% at 88% 85%, rgba(139, 92, 246, 0.13), transparent 70%),
@@ -100,30 +96,48 @@ button {
   z-index: 0;
 }
 
-/* Bounded slide viewport — guaranteed to never overlap header or bottom dock */
-.slide-stage {
+/* Centered 16:9 canvas container */
+.canvas-outer {
   position: relative;
   z-index: 2;
-  width: 100%;
+  width: 100vw;
   height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Logical 1280x720 slide canvas scaled cleanly to fit any viewport */
+.canvas-scaler {
+  position: relative;
+  flex: 0 0 auto;
+  transform-origin: center center;
+  padding: 50px 44px 68px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: var(--deck-top-safe) var(--deck-pad-x) var(--deck-bottom-safe);
 }
 
-.slide-inner {
+.slide-motion-frame {
   width: 100%;
-  max-width: 1440px;
   height: 100%;
-  max-height: 100%;
-  margin: 0 auto;
+  min-height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: var(--gap-md);
+}
+
+/* Inside every slide: guaranteed 1192 x 602 px safe box */
+.slide-inner {
+  width: 100%;
+  height: 100%;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+  overflow: hidden;
 }
 
 .slide-header {
@@ -131,7 +145,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(5px, 0.7vh, 8px);
+  gap: 6px;
 }
 
 .slide-body {
@@ -140,10 +154,11 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--gap-sm);
+  gap: 12px;
+  overflow: hidden;
 }
 
-/* Header typography */
+/* Header typography (logical 1280x720 sizes — scales crisply on every screen!) */
 .slide-kicker {
   display: inline-flex;
   align-items: center;
@@ -152,20 +167,20 @@ button {
   padding: 4px 12px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: clamp(9.5px, 0.75vw, 11px);
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cyan);
   background: rgba(34, 211, 238, 0.09);
   border: 1px solid rgba(34, 211, 238, 0.34);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.1);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.1);
 }
 
 .slide-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(24px, min(3vw, 4.4vh), 42px);
+  font-size: 34px;
   line-height: 1.08;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -174,10 +189,10 @@ button {
 
 .slide-subtitle {
   margin: 0;
-  font-size: clamp(12px, min(1.05vw, 1.85vh), 15px);
+  font-size: 14px;
   color: var(--text-muted);
-  max-width: 820px;
-  line-height: 1.4;
+  max-width: 860px;
+  line-height: 1.38;
 }
 
 .title-accent-bar {
@@ -197,17 +212,17 @@ button {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow:
-    0 16px 36px -18px rgba(0, 0, 0, 0.72),
+    0 14px 32px -18px rgba(0, 0, 0, 0.72),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
   min-height: 0;
 }
 
 .glass-card:hover {
   border-color: rgba(34, 211, 238, 0.38);
   box-shadow:
-    0 20px 44px -18px rgba(0, 0, 0, 0.82),
-    0 0 22px rgba(34, 211, 238, 0.1),
+    0 18px 38px -18px rgba(0, 0, 0, 0.82),
+    0 0 20px rgba(34, 211, 238, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
@@ -222,32 +237,35 @@ button {
   color: transparent;
 }
 
-/* Balanced responsive grid layouts */
+/* Balanced two-column grids */
 .two-col {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-  gap: clamp(14px, 1.8vw, 24px);
+  gap: 18px;
   align-items: stretch;
-  min-height: 0;
+  width: 100%;
   height: 100%;
+  min-height: 0;
 }
 
 .two-col-even {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(14px, 1.8vw, 24px);
+  gap: 18px;
   align-items: stretch;
-  min-height: 0;
+  width: 100%;
   height: 100%;
+  min-height: 0;
 }
 
 .col-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-sm);
+  gap: 10px;
   min-height: 0;
   height: 100%;
-  justify-content: center;
+  justify-content: space-between;
+  overflow: hidden;
 }
 
 /* Browser screenshot frame — preserves exact aspect ratio with ZERO cropping */
@@ -255,16 +273,15 @@ button {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-height: 100%;
+  height: 100%;
   min-height: 0;
   border-radius: var(--card-radius);
   overflow: hidden;
   border: 1px solid rgba(34, 211, 238, 0.34);
-  background: rgba(7, 12, 24, 0.94);
+  background: rgba(7, 12, 24, 0.95);
   box-shadow:
-    0 20px 52px -18px rgba(0, 0, 0, 0.86),
-    0 0 28px rgba(34, 211, 238, 0.11);
-  align-self: center;
+    0 18px 46px -18px rgba(0, 0, 0, 0.86),
+    0 0 26px rgba(34, 211, 238, 0.11);
 }
 
 .browser-topbar {
@@ -273,7 +290,7 @@ button {
   align-items: center;
   gap: 7px;
   padding: 8px 13px;
-  background: rgba(15, 23, 42, 0.94);
+  background: rgba(15, 23, 42, 0.95);
   border-bottom: 1px solid rgba(148, 163, 184, 0.12);
 }
 
@@ -319,6 +336,18 @@ button {
   object-position: center 45%;
 }
 
+/* Info callout banner */
+.info-banner {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.38;
+}
+
 /* Floating top progress */
 .progress-track {
   position: fixed;
@@ -336,12 +365,12 @@ button {
   box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
 }
 
-/* Consistent top bar */
+/* Consistent outer topbar */
 .deck-topbar {
   position: fixed;
   top: 10px;
-  left: var(--deck-pad-x);
-  right: var(--deck-pad-x);
+  left: 24px;
+  right: 24px;
   height: 30px;
   display: flex;
   justify-content: space-between;
@@ -390,17 +419,17 @@ button {
 /* Compact floating bottom navigation dock */
 .nav-dock {
   position: fixed;
-  bottom: clamp(10px, 1.4vh, 14px);
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 55;
-  height: 40px;
+  height: 38px;
   display: flex;
   align-items: center;
   gap: 4px;
   padding: 0 8px;
   border-radius: 999px;
-  background: rgba(8, 14, 28, 0.82);
+  background: rgba(8, 14, 28, 0.85);
   border: 1px solid rgba(148, 163, 184, 0.22);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -413,8 +442,8 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 999px;
   color: var(--text-light);
   transition: background 0.18s ease, color 0.18s ease;
@@ -446,7 +475,7 @@ button {
   height: 6px;
   border-radius: 999px;
   background: rgba(148, 163, 184, 0.36);
-  transition: width 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+  transition: width 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
 }
 
 .nav-dot:hover {
@@ -461,20 +490,20 @@ button {
 
 .nav-divider {
   width: 1px;
-  height: 16px;
+  height: 15px;
   background: rgba(148, 163, 184, 0.2);
   margin: 0 2px;
 }
 
-/* Primary & Secondary CTA buttons */
+/* Buttons */
 .cta-primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: clamp(9px, 1.3vh, 12px) clamp(16px, 1.6vw, 22px);
+  padding: 11px 20px;
   border-radius: 999px;
   font-weight: 600;
-  font-size: clamp(12.5px, 1vw, 14px);
+  font-size: 13.5px;
   color: #04101d;
   background: linear-gradient(100deg, #22d3ee 0%, #38bdf8 55%, #818cf8 100%);
   box-shadow: 0 10px 26px -6px rgba(34, 211, 238, 0.5);
@@ -490,12 +519,12 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: clamp(7px, 1.1vh, 10px) clamp(14px, 1.4vw, 18px);
+  padding: 9px 16px;
   border-radius: 999px;
   font-weight: 500;
-  font-size: clamp(11.5px, 0.9vw, 13px);
+  font-size: 12.5px;
   color: var(--text-white);
-  background: rgba(15, 25, 48, 0.8);
+  background: rgba(15, 25, 48, 0.82);
   border: 1px solid rgba(34, 211, 238, 0.34);
   transition: background 0.18s ease, border-color 0.18s ease;
 }
@@ -503,18 +532,6 @@ button {
 .cta-secondary:hover {
   background: rgba(34, 211, 238, 0.14);
   border-color: var(--cyan);
-}
-
-/* Info callout bar */
-.info-banner {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: clamp(8px, 1.1vh, 11px) 15px;
-  border-radius: 12px;
-  font-size: clamp(11px, 0.88vw, 12.5px);
-  line-height: 1.4;
 }
 
 /* Slide overview modal */
@@ -615,29 +632,7 @@ button {
   opacity: 0;
 }
 
-/* Tablet / mobile fallback */
-@media (max-width: 960px) {
-  html,
-  body,
-  #root {
-    overflow-y: auto;
-  }
-  .slide-stage {
-    height: auto;
-    min-height: 100vh;
-    overflow-y: auto;
-    padding: 58px 16px 76px;
-    justify-content: flex-start;
-  }
-  .slide-inner {
-    height: auto;
-    max-height: none;
-  }
-  .two-col,
-  .two-col-even {
-    grid-template-columns: 1fr;
-    height: auto;
-  }
+@media (max-width: 720px) {
   .nav-dots {
     display: none;
   }

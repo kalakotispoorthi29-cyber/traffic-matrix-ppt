@@ -43,9 +43,9 @@ export default function Slide08({ soundOn }) {
             <div
               className="glass-card"
               style={{
-                flex: '1 1 64%',
+                flex: '1 1 0',
                 minHeight: 0,
-                padding: 'clamp(10px, 1.2vh, 14px)',
+                padding: '10px 12px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 6,

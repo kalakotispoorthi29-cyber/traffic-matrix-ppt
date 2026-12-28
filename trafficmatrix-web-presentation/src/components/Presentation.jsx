@@ -19,14 +19,36 @@ import Slide11 from '../slides/Slide11';
 import Slide12 from '../slides/Slide12';
 
 const TOTAL = 12;
+const CANVAS_W = 1280;
+const CANVAS_H = 720;
 
 export default function Presentation() {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [soundOn, setSoundOn] = useState(false); // Strictly OFF by default
+  const [soundOn, setSoundOn] = useState(false);
   const [overviewOpen, setOverviewOpen] = useState(false);
+  const [scale, setScale] = useState(() => {
+    if (typeof window === 'undefined') return 1;
+    return Math.min(window.innerWidth / CANVAS_W, window.innerHeight / CANVAS_H);
+  });
   const touchStartX = useRef(null);
+
+  // Recompute exact 16:9 fit scale on every resize
+  useEffect(() => {
+    const updateScale = () => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      setScale(Math.min(vw / CANVAS_W, vh / CANVAS_H));
+    };
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    window.addEventListener('orientationchange', updateScale);
+    return () => {
+      window.removeEventListener('resize', updateScale);
+      window.removeEventListener('orientationchange', updateScale);
+    };
+  }, []);
 
   const goTo = useCallback(
     (nextIdx) => {
@@ -57,7 +79,7 @@ export default function Presentation() {
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
-  // Keyboard navigation: Arrows, Space, Escape, G for overview
+  // Keyboard navigation
   useEffect(() => {
     const onKey = (e) => {
       if (e.target?.tagName === 'INPUT' || e.target?.tagName === 'TEXTAREA') return;
@@ -108,17 +130,23 @@ export default function Presentation() {
   ];
 
   const variants = {
-    enter: (dir) => ({ opacity: 0, x: dir > 0 ? 52 : -52, scale: 0.985, filter: 'blur(4px)' }),
-    center: { opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' },
-    exit: (dir) => ({ opacity: 0, x: dir > 0 ? -52 : 52, scale: 0.985, filter: 'blur(4px)' }),
+    enter: (dir) => ({ opacity: 0, x: dir > 0 ? 44 : -44, scale: 0.99 }),
+    center: { opacity: 1, x: 0, scale: 1 },
+    exit: (dir) => ({ opacity: 0, x: dir > 0 ? -44 : 44, scale: 0.99 }),
   };
 
   return (
     <div className="deck-shell" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <CustomCursor />
       <div className="deck-grid-bg" aria-hidden="true" />
-      <div className="ambient-orb" style={{ width: 420, height: 420, top: -120, left: -120, background: 'rgba(6,182,212,0.14)' }} />
-      <div className="ambient-orb" style={{ width: 460, height: 460, bottom: -160, right: -140, background: 'rgba(139,92,246,0.16)', animationDelay: '-6s' }} />
+      <div
+        className="ambient-orb"
+        style={{ width: 420, height: 420, top: -120, left: -120, background: 'rgba(6,182,212,0.14)' }}
+      />
+      <div
+        className="ambient-orb"
+        style={{ width: 460, height: 460, bottom: -160, right: -140, background: 'rgba(139,92,246,0.15)', animationDelay: '-6s' }}
+      />
 
       <ProgressIndicator current={index} total={TOTAL} />
 
@@ -132,21 +160,31 @@ export default function Presentation() {
         </div>
       </header>
 
-      <main className="slide-stage">
-        <AnimatePresence mode="wait" custom={direction}>
-          <motion.div
-            key={index}
-            custom={direction}
-            variants={variants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-            style={{ width: '100%', height: '100%', minHeight: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
-          >
-            {slides[index]}
-          </motion.div>
-        </AnimatePresence>
+      {/* Proportional 16:9 Presentation Canvas — 100% visible at 100% browser zoom on all screens */}
+      <main className="canvas-outer">
+        <div
+          className="canvas-scaler"
+          style={{
+            width: CANVAS_W,
+            height: CANVAS_H,
+            transform: `scale(${scale})`,
+          }}
+        >
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={index}
+              custom={direction}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="slide-motion-frame"
+            >
+              {slides[index]}
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </main>
 
       <SlideNavigation
