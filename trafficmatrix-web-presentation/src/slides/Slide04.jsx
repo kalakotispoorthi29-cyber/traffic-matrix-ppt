@@ -7,40 +7,36 @@ export default function Slide04({ soundOn }) {
 
   return (
     <div className="slide-inner">
-      <div>
+      <div className="slide-header">
         <span className="slide-kicker">03 • System Architecture</span>
-        <h2 className="slide-title" style={{ marginTop: 10 }}>How TrafficMatrix Works</h2>
-        <div className="title-accent-bar" style={{ marginTop: 10 }} />
-        <p className="slide-subtitle" style={{ marginTop: 10 }}>
+        <h2 className="slide-title">How TrafficMatrix Works</h2>
+        <div className="title-accent-bar" />
+        <p className="slide-subtitle">
           Click any component to inspect its role in the software pipeline.
         </p>
       </div>
 
-      <ArchitectureDiagram
-        selectedId={selectedId}
-        onSelect={setSelectedId}
-        soundOn={soundOn}
-      />
+      <div className="slide-body" style={{ gap: 'var(--gap-sm)' }}>
+        <ArchitectureDiagram
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+          soundOn={soundOn}
+        />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 10,
-          padding: '10px 16px',
-          borderRadius: 12,
-          background: 'rgba(245, 158, 11, 0.08)',
-          border: '1px solid rgba(245, 158, 11, 0.38)',
-          color: '#fbbf24',
-          fontSize: 12.5,
-          fontWeight: 500,
-        }}
-      >
-        <ShieldAlert size={16} style={{ flexShrink: 0 }} />
-        <span>
-          <strong>Prototype Scope:</strong> TrafficMatrix is a software-based analysis and decision-support prototype.
-          It does <strong>not</strong> directly control real-world traffic lights.
-        </span>
+        <div
+          className="info-banner"
+          style={{
+            background: 'rgba(245, 158, 11, 0.08)',
+            border: '1px solid rgba(245, 158, 11, 0.36)',
+            color: '#fbbf24',
+          }}
+        >
+          <ShieldAlert size={15} style={{ flexShrink: 0 }} />
+          <span>
+            <strong>Prototype Scope:</strong> TrafficMatrix is a software-based analysis and decision-support prototype.
+            It does <strong>not</strong> directly control real-world traffic lights.
+          </span>
+        </div>
       </div>
     </div>
   );

@@ -25,7 +25,7 @@ export default function SlideNavigation({
           aria-label="Previous slide"
           title="Previous (←)"
         >
-          <ChevronLeft size={16} />
+          <ChevronLeft size={14} />
         </button>
 
         <div className="nav-dots" role="tablist" aria-label="Jump to slide">
@@ -50,7 +50,7 @@ export default function SlideNavigation({
           aria-label="Next slide"
           title="Next (→ / Space)"
         >
-          <ChevronRight size={16} />
+          <ChevronRight size={14} />
         </button>
 
         <div className="nav-divider" />
@@ -61,7 +61,7 @@ export default function SlideNavigation({
           aria-label="Slide overview"
           title="All slides"
         >
-          <Grid size={15} />
+          <Grid size={13} />
         </button>
 
         <button
@@ -70,7 +70,7 @@ export default function SlideNavigation({
           aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
           title="Fullscreen"
         >
-          {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+          {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
         </button>
 
         <button
@@ -79,7 +79,7 @@ export default function SlideNavigation({
           aria-label={soundOn ? 'Mute UI sounds' : 'Enable subtle UI sounds'}
           title={soundOn ? 'Sound ON' : 'Sound OFF'}
         >
-          {soundOn ? <Volume2 size={15} /> : <VolumeX size={15} />}
+          {soundOn ? <Volume2 size={13} /> : <VolumeX size={13} />}
         </button>
       </nav>
 

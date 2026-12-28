@@ -11,7 +11,7 @@ const titleLetters = 'TRAFFICMATRIX'.split('');
 export default function Slide01({ onNext, soundOn }) {
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', alignItems: 'center' }}>
-      <NetworkCanvas intensity={1.15} />
+      <NetworkCanvas intensity={1.1} />
 
       <div
         className="slide-inner"
@@ -19,27 +19,27 @@ export default function Slide01({ onNext, soundOn }) {
           position: 'relative',
           zIndex: 2,
           display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1.08fr) minmax(0, 1fr)',
-          gap: 36,
+          gridTemplateColumns: 'minmax(0, 1.04fr) minmax(0, 1fr)',
+          gap: 'clamp(22px, 3vw, 44px)',
           alignItems: 'center',
         }}
       >
-        <div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(10px, 1.6vh, 18px)' }}>
           <motion.span
             className="slide-kicker"
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.4 }}
           >
-            <Sparkles size={13} /> B.Tech Interactive Project Presentation
+            <Sparkles size={12} /> B.Tech Interactive Project Presentation
           </motion.span>
 
           <h1
             aria-label="TrafficMatrix"
             style={{
-              margin: '18px 0 12px',
+              margin: 0,
               fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(42px, 5.2vw, 72px)',
+              fontSize: 'clamp(36px, min(4.8vw, 8vh), 68px)',
               fontWeight: 700,
               letterSpacing: '-0.03em',
               lineHeight: 1.02,
@@ -51,9 +51,9 @@ export default function Slide01({ onNext, soundOn }) {
               <motion.span
                 key={idx}
                 className={idx >= 7 ? 'gradient-text' : ''}
-                initial={{ opacity: 0, y: 26, filter: 'blur(6px)' }}
+                initial={{ opacity: 0, y: 22, filter: 'blur(5px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ delay: 0.1 + idx * 0.035, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ delay: 0.08 + idx * 0.03, duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
               >
                 {ch}
               </motion.span>
@@ -61,15 +61,15 @@ export default function Slide01({ onNext, soundOn }) {
           </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.58, duration: 0.5 }}
+            transition={{ delay: 0.5, duration: 0.45 }}
             style={{
-              margin: '0 0 16px',
-              fontSize: 'clamp(17px, 1.7vw, 23px)',
+              margin: 0,
+              fontSize: 'clamp(16px, min(1.65vw, 2.8vh), 22px)',
               color: '#67e8f9',
               fontWeight: 500,
-              lineHeight: 1.35,
+              lineHeight: 1.32,
             }}
           >
             Real-Time Traffic Analysis &amp; Intelligent Signal Optimization
@@ -78,13 +78,13 @@ export default function Slide01({ onNext, soundOn }) {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.72, duration: 0.5 }}
+            transition={{ delay: 0.64, duration: 0.45 }}
             style={{
-              margin: '0 0 28px',
-              fontSize: 15,
+              margin: 0,
+              fontSize: 'clamp(13px, 1.05vw, 15px)',
               color: '#cbd5e1',
               maxWidth: 500,
-              lineHeight: 1.55,
+              lineHeight: 1.5,
             }}
           >
             Turning live Indian road data, matrix mathematics, and constrained optimization into
@@ -92,10 +92,10 @@ export default function Slide01({ onNext, soundOn }) {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.86, duration: 0.45 }}
-            style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}
+            transition={{ delay: 0.78, duration: 0.4 }}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', marginTop: 4 }}
           >
             <MagneticButton
               className="cta-primary"
@@ -104,7 +104,7 @@ export default function Slide01({ onNext, soundOn }) {
                 onNext();
               }}
             >
-              Start Presentation <ArrowRight size={17} />
+              Start Presentation <ArrowRight size={16} />
             </MagneticButton>
 
             <MagneticButton
@@ -113,33 +113,33 @@ export default function Slide01({ onNext, soundOn }) {
               target="_blank"
               rel="noreferrer"
             >
-              Live Website <ExternalLink size={15} />
+              Live Website <ExternalLink size={14} />
             </MagneticButton>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.05 }}
+            transition={{ delay: 0.95 }}
             className="mono"
-            style={{ marginTop: 22, fontSize: 11.5, color: '#94a3b8' }}
+            style={{ fontSize: 11, color: '#94a3b8' }}
           >
-            Move cursor to illuminate routes  •  Use ← → or Space to navigate
+            Move cursor to illuminate routes • Use ← → or Space to navigate
           </motion.div>
         </div>
 
         <motion.div
           className="browser-frame"
-          initial={{ opacity: 0, scale: 0.92, y: 20 }}
+          initial={{ opacity: 0, scale: 0.94, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.42, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          style={{ aspectRatio: '16 / 10.2', maxHeight: 430 }}
+          transition={{ delay: 0.36, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          style={{ aspectRatio: '16 / 10' }}
         >
           <div className="browser-topbar">
             <span className="browser-dot" style={{ background: '#ef4444' }} />
             <span className="browser-dot" style={{ background: '#f59e0b' }} />
             <span className="browser-dot" style={{ background: '#10b981' }} />
-            <span className="browser-url">traffic-matrix.vercel.app  •  Live Home Dashboard</span>
+            <span className="browser-url">traffic-matrix.vercel.app • Live Home Dashboard</span>
           </div>
           <div className="browser-viewport">
             <img src={homeShot} alt="TrafficMatrix live Home Dashboard screenshot" />
