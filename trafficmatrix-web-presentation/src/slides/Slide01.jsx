@@ -19,8 +19,8 @@ export default function Slide01({ onNext, soundOn }) {
           position: 'relative',
           zIndex: 2,
           display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1.04fr) minmax(0, 1fr)',
-          gap: 'clamp(22px, 3vw, 44px)',
+          gridTemplateColumns: 'minmax(0, 0.96fr) minmax(0, 1.16fr)',
+          gap: 'clamp(22px, 2.8vw, 38px)',
           alignItems: 'center',
         }}
       >
@@ -133,7 +133,11 @@ export default function Slide01({ onNext, soundOn }) {
           initial={{ opacity: 0, scale: 0.94, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.36, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          style={{ aspectRatio: '16 / 10' }}
+          style={{
+            height: 'auto',
+            width: '100%',
+            alignSelf: 'center',
+          }}
         >
           <div className="browser-topbar">
             <span className="browser-dot" style={{ background: '#ef4444' }} />
@@ -141,8 +145,24 @@ export default function Slide01({ onNext, soundOn }) {
             <span className="browser-dot" style={{ background: '#10b981' }} />
             <span className="browser-url">traffic-matrix.vercel.app • Live Home Dashboard</span>
           </div>
-          <div className="browser-viewport">
-            <img src={homeShot} alt="TrafficMatrix live Home Dashboard screenshot" />
+          <div
+            className="browser-viewport"
+            style={{
+              flex: '0 0 auto',
+              width: '100%',
+              aspectRatio: '16 / 10',
+            }}
+          >
+            <img
+              src={homeShot}
+              alt="TrafficMatrix live Home Dashboard screenshot"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'top center',
+              }}
+            />
           </div>
         </motion.div>
       </div>
