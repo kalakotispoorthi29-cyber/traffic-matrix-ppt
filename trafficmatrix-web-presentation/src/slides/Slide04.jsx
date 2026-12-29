@@ -9,7 +9,7 @@ export default function Slide04({ soundOn }) {
     <div className="slide-inner">
       <div className="slide-header">
         <span className="slide-kicker">03 • System Architecture</span>
-        <h2 className="slide-title">How TrafficMatrix Works</h2>
+        <h2 className="slide-title">System Architecture</h2>
         <div className="title-accent-bar" />
         <p className="slide-subtitle">
           Click any component to inspect its role in the software pipeline.
